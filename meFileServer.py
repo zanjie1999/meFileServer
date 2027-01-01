@@ -2694,7 +2694,7 @@ def normalize_relative_path(raw_path: str, *, allow_empty: bool = False) -> str:
     for part in value.split("/"):
         if part in {"", ".", ".."}:
             raise ValueError("路径中包含非法片段")
-        if "\x00" in part:
+        if "\x00" in part or ":" in part:
             raise ValueError("路径中包含非法字符")
         if part.endswith(SIDECAR_SUFFIX) or part.endswith(SIDECAR_SUFFIX + ".tmp"):
             raise ValueError("不允许直接操作进度文件")
